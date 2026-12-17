@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>КредитЧек — предварительная оценка кредита</title>
+  <meta name="description" content="Узнайте предварительную оценку одобрения кредита по анкете. Результат рассчитывает модель, решение принимает банк.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-bg">
+    <div class="shell">
+      <header class="site-header">
+        <a class="brand" href="#" id="brandLink" aria-label="КредитЧек — на главную">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 7.5C4 5.567 5.567 4 7.5 4H16.5C18.433 4 20 5.567 20 7.5V16.5C20 18.433 18.433 20 16.5 20H7.5C5.567 20 4 18.433 4 16.5V7.5Z" fill="currentColor" fill-opacity="0.18"/>
+              <path d="M8 12.5L10.4 15L16 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">КредитЧек</span>
+        </a>
+        <a class="header-link" href="#how-it-works" id="howItWorksLink">Как это работает</a>
+      </header>
+
+      <main class="main">
+        <!-- ============ FORM SCREEN ============ -->
+        <section class="screen screen-form" id="formScreen">
+          <div class="hero">
+            <p class="eyebrow">Проверка заявки</p>
+            <h1 class="hero-title">Узнайте, одобрят ли вам кредит</h1>
+            <p class="hero-subtitle">Заполните 11 полей: результат появится сразу, без регистрации</p>
+          </div>
+
+          <div class="card form-card">
+            <form id="loanForm" novalidate>
+              <div class="form-grid">
+                <!-- Сумма кредита -->
+                <div class="field" data-field="credit_amount">
+                  <label class="label" for="credit_amount">Сумма кредита</label>
+                  <div class="input-wrap">
+                    <input class="input" id="credit_amount" name="credit_amount" type="text" inputmode="numeric" placeholder="500 000" autocomplete="off">
+                    <span class="input-suffix">$</span>
+                  </div>
+                  <p class="error-text" id="error-credit_amount" aria-live="polite"></p>
+                </div>
+
+                <!-- Ежемесячный платёж -->
+                <div class="field" data-field="monthly_payment">
+                  <div class="label-row">
+                    <label class="label" for="monthly_payment">Ежемесячный платёж</label>
+                    <button type="button" class="link-btn" id="toggleCalcBtn" aria-expanded="false" aria-controls="paymentCalc">Рассчитать</button>
+                  </div>
+                  <div class="input-wrap">
+                    <input class="input" id="monthly_payment" name="monthly_payment" type="text" inputmode="numeric" placeholder="25 000" autocomplete="off">
+                    <span class="input-suffix">$</span>
+                  </div>
+                  <p class="error-text" id="error-monthly_payment" aria-live="polite"></p>
+
+                  <!-- Мини-калькулятор платежа -->
+                  <div class="calc-panel" id="paymentCalc" aria-hidden="true">
+                    <div class="calc-grid">
+                      <label class="calc-field">
+                        <span class="calc-label">Срок, мес.</span>
+                        <input class="input input-sm" id="calcTerm" type="number" min="1" max="360" value="36">
+                      </label>
+                      <label class="calc-field">
+                        <span class="calc-label">Ставка, % годовых</span>
+                        <input class="input input-sm" id="calcRate" type="number" min="0" max="200" step="0.1" value="19.9">
+                      </label>
+                    </div>
+                    <div class="calc-actions">
+                      <span class="calc-hint" id="calcHint">Подставим платёж в поле выше</span>
+                      <button type="button" class="btn-secondary" id="applyCalcBtn">Подставить</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Годовой доход -->
+                <div class="field" data-field="annual_income">
+                  <div class="label-row">
+                    <label class="label" for="annual_income">Годовой доход</label>
+                    <span class="label-hint">за 12 месяцев</span>
+                  </div>
+                  <div class="input-wrap">
+                    <input class="input" id="annual_income" name="annual_income" type="text" inputmode="numeric" placeholder="1 800 000" autocomplete="off">
+                    <span class="input-suffix">$</span>
+                  </div>
+                  <p class="error-text" id="error-annual_income" aria-live="polite"></p>
+                </div>
+
+                <!-- Тип занятости -->
+                <div class="field" data-field="income_type">
+                  <label class="label" for="income_type">Тип занятости</label>
+                  <div class="select-wrap">
+                    <select class="input select" id="income_type" name="income_type">
+                      <option value="Working">Наёмный сотрудник</option>
+                      <option value="Commercial associate">Сотрудник коммерческой компании</option>
+                      <option value="State servant">Госслужащий</option>
+                      <option value="Businessman">Предприниматель</option>
+                      <option value="Pensioner">Пенсионер</option>
+                      <option value="Unemployed">Безработный</option>
+                      <option value="Student">Студент</option>
+                      <option value="Maternity leave">В декрете</option>
+                    </select>
+                  </div>
+                  <p class="error-text" id="error-income_type" aria-live="polite"></p>
+                </div>
+
+                <!-- Стаж работы -->
+                <div class="field" data-field="experience_years">
+                  <div class="label-row">
+                    <label class="label" for="experience_years">Стаж работы, лет</label>
+                    <span class="label-hint" id="experienceHint">для пенсионеров не нужен</span>
+                  </div>
+                  <input class="input" id="experience_years" name="experience_years" type="number" min="0" max="80" step="1" placeholder="5">
+                  <p class="error-text" id="error-experience_years" aria-live="polite"></p>
+                </div>
+
+                <!-- Возраст -->
+                <div class="field" data-field="age_years">
+                  <label class="label" for="age_years">Возраст, лет</label>
+                  <input class="input" id="age_years" name="age_years" type="number" min="18" max="100" step="1" placeholder="35">
+                  <p class="error-text" id="error-age_years" aria-live="polite"></p>
+                </div>
+
+                <!-- Образование -->
+                <div class="field" data-field="education">
+                  <label class="label" for="education">Образование</label>
+                  <div class="select-wrap">
+                    <select class="input select" id="education" name="education">
+                      <option value="Secondary / secondary special">Среднее / среднее специальное</option>
+                      <option value="Lower secondary">Основное общее (9 классов)</option>
+                      <option value="Incomplete higher">Неоконченное высшее</option>
+                      <option value="Higher education" selected>Высшее</option>
+                      <option value="Academic degree">Учёная степень</option>
+                    </select>
+                  </div>
+                  <p class="error-text" id="error-education" aria-live="polite"></p>
+                </div>
+
+                <!-- Семейное положение -->
+                <div class="field" data-field="family_status">
+                  <label class="label" for="family_status">Семейное положение</label>
+                  <div class="select-wrap">
+                    <select class="input select" id="family_status" name="family_status">
+                      <option value="Married">Женат / замужем</option>
+                      <option value="Single / not married">Не женат / не замужем</option>
+                      <option value="Civil marriage">Гражданский брак</option>
+                      <option value="Separated">Разведён(а)</option>
+                      <option value="Widow">Вдова / вдовец</option>
+                    </select>
+                  </div>
+                  <p class="error-text" id="error-family_status" aria-live="polite"></p>
+                </div>
+
+                <!-- Количество детей -->
+                <div class="field" data-field="children_count">
+                  <label class="label" for="children_count">Количество детей</label>
+                  <div class="stepper" id="childrenStepper">
+                    <button type="button" class="stepper-btn" id="childrenDec" aria-label="Уменьшить количество детей">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </button>
+                    <input class="stepper-value" id="children_count" name="children_count" type="text" inputmode="numeric" value="0" aria-label="Количество детей">
+                    <button type="button" class="stepper-btn" id="childrenInc" aria-label="Увеличить количество детей">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </button>
+                  </div>
+                  <p class="error-text" id="error-children_count" aria-live="polite"></p>
+                </div>
+
+                <!-- Имущество -->
+                <div class="field field-property">
+                  <span class="label">Имущество</span>
+                  <div class="property-grid">
+                    <div class="property-item" data-field="own_realty">
+                      <span class="property-name">Недвижимость</span>
+                      <div class="segmented" role="radiogroup" aria-label="Своя недвижимость">
+                        <label class="segmented-option">
+                          <input type="radio" name="own_realty" value="yes">
+                          <span>Да</span>
+                        </label>
+                        <label class="segmented-option">
+                          <input type="radio" name="own_realty" value="no" checked>
+                          <span>Нет</span>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="property-item" data-field="own_car">
+                      <span class="property-name">Автомобиль</span>
+                      <div class="segmented" role="radiogroup" aria-label="Свой автомобиль">
+                        <label class="segmented-option">
+                          <input type="radio" name="own_car" value="yes">
+                          <span>Да</span>
+                        </label>
+                        <label class="segmented-option">
+                          <input type="radio" name="own_car" value="no" checked>
+                          <span>Нет</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="error-text" id="error-own_realty" aria-live="polite"></p>
+                  <p class="error-text" id="error-own_car" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <!-- Баннер ошибки сервера -->
+              <div class="server-error" id="serverError" role="alert" aria-live="polite">
+                <div class="server-error-icon" aria-hidden="true">!</div>
+                <div class="server-error-body">
+                  <p class="server-error-title">Не удалось получить результат</p>
+                  <p class="server-error-text" id="serverErrorText">Проверьте подключение и попробуйте ещё раз.</p>
+                </div>
+                <button type="button" class="btn-retry" id="retryBtn">Повторить</button>
+              </div>
+
+              <div class="form-footer">
+                <button type="submit" class="btn-primary" id="submitBtn">
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span class="btn-label" id="submitBtnLabel">Узнать решение</span>
+                </button>
+                <p class="form-note">Результат — предварительная оценка модели, а не решение банка</p>
+              </div>
+            </form>
+          </div>
+        </section>
+        <!-- ============ RESULT SCREEN ============ -->
+        <section class="screen screen-result is-hidden" id="resultScreen" aria-live="polite">
+          <div class="hero hero-result">
+            <div class="result-badge" id="resultBadge">
+              <span class="result-badge-icon" id="resultBadgeIcon" aria-hidden="true"></span>
+            </div>
+            <p class="eyebrow">Результат проверки</p>
+            <h1 class="hero-title" id="resultTitle">Кредит, скорее всего, одобрят</h1>
+            <p class="hero-subtitle result-subtitle" id="resultSubtitle">
+              По указанным данным модель оценивает риск как низкий. Окончательное решение принимает банк.
+            </p>
+          </div>
+
+          <div class="card result-card">
+            <div class="result-card-head">
+              <h2 class="result-card-title">Параметры заявки</h2>
+              <p class="result-card-note" id="resultCardNote">Оценка основана на данных анкеты</p>
+            </div>
+
+            <div class="summary-grid" id="summaryGrid">
+              <div class="summary-item">
+                <span class="summary-label">Сумма кредита</span>
+                <span class="summary-value" id="sum-credit_amount">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Ежемесячный платёж</span>
+                <span class="summary-value" id="sum-monthly_payment">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Годовой доход</span>
+                <span class="summary-value" id="sum-annual_income">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Тип занятости</span>
+                <span class="summary-value" id="sum-income_type">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Стаж / возраст</span>
+                <span class="summary-value" id="sum-experience_age">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Образование</span>
+                <span class="summary-value" id="sum-education">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Семейное положение</span>
+                <span class="summary-value" id="sum-family_status">—</span>
+              </div>
+              <div class="summary-item">
+                <span class="summary-label">Дети / имущество</span>
+                <span class="summary-value" id="sum-extra">—</span>
+              </div>
+            </div>
+
+            <div class="result-disclaimer">
+              <span class="disclaimer-icon" aria-hidden="true">i</span>
+              <p>Это предварительная оценка статистической модели. Она не является официальным решением банка и не гарантирует одобрение или отказ.</p>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn-primary" id="editBtn">Изменить данные</button>
+              <button type="button" class="btn-ghost" id="resetBtn">Проверить другой кредит</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ HOW IT WORKS (простая инфо-панель) ============ -->
+        <section class="info-panel is-hidden" id="howItWorksPanel">
+          <div class="card info-card">
+            <div class="info-card-head">
+              <h2 class="info-title">Как это работает</h2>
+              <button type="button" class="info-close" id="closeInfoBtn" aria-label="Закрыть">Закрыть</button>
+            </div>
+            <ol class="info-list">
+              <li>Вы заполняете анкету из 11 полей — только те данные, которые нужны модели.</li>
+              <li>Сервис подготавливает признаки так же, как при обучении модели, и считает вероятность дефолта.</li>
+              <li>Если риск ниже порога — показываем «скорее одобрят», иначе — «скорее не одобрят». Окончательное решение принимает банк.</li>
+            </ol>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>© КредитЧек</span>
+        <span class="footer-muted">Предварительная оценка на основе статистической модели</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

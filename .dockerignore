@@ -1,0 +1,31 @@
+# Git / IDE
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual envs
+venv/
+.venv/
+env/
+
+# Local artifacts / data (raw data is large and not needed for containers)
+data/
+notebooks/
+*.ipynb
+
+# Misc
+*.log
+*.tmp

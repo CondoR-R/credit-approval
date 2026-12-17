@@ -1,0 +1,57 @@
+name: credit-approval
+
+services:
+  # ML-модель/инференс: загружает pkl + data_prep и считает predict_proba.
+  ml-service:
+    build:
+      context: .
+      dockerfile: ml_service/Dockerfile
+    container_name: credit-approval-ml
+    environment:
+      MODEL_DIR: /app/model
+      MODEL_PATH: /app/model/credit_default_model.pkl
+      THRESHOLD_PATH: /app/model/decision_threshold.json
+    expose:
+      - "8002"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+  # Backend API: принимает запросы от фронта и обращается к ml-service.
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: credit-approval-backend
+    environment:
+      ML_SERVICE_URL: http://ml-service:8002
+      ML_SERVICE_TIMEOUT: "30"
+    depends_on:
+      ml-service:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  # Frontend: nginx отдаёт статику и проксирует /predict и /health в backend.
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: credit-approval-frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+    restart: unless-stopped

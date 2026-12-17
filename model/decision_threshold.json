@@ -1,0 +1,25 @@
+{
+  "threshold": 0.52,
+  "decision_rule": "approve if P(default) < threshold else reject",
+  "selected_strategy": "min_business_cost",
+  "cost_fn_default": 10.0,
+  "cost_fp_reject": 1.0,
+  "model_path": "credit_default_model.pkl",
+  "model_name": "GradientBoosting",
+  "metrics_at_threshold": {
+    "threshold": 0.52,
+    "total": 61503,
+    "approved": 42327,
+    "rejected": 19176,
+    "approval_rate": 0.688210331203356,
+    "default_rate_among_approved": 0.0496137217378978,
+    "default_rate_among_rejected": 0.14940550688360452,
+    "bad_capture_rate": 0.5770392749244713,
+    "good_pass_rate": 0.7115037673776928,
+    "TN_approve_good": 40227,
+    "FP_reject_good": 16311,
+    "FN_approve_default": 2100,
+    "TP_reject_default": 2865
+  },
+  "sklearn_version": "1.9.1"
+}

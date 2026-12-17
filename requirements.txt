@@ -1,0 +1,16 @@
+# Core ML
+pandas>=2.2
+numpy>=2.0
+scikit-learn>=1.5
+joblib>=1.4
+
+# Notebooks
+jupyter>=1.0
+nbconvert>=7.16
+matplotlib>=3.9
+seaborn>=0.13
+
+# Service (for future FastAPI skeleton)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.8
